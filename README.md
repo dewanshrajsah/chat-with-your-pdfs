@@ -3,9 +3,7 @@
 
 A full-stack Retrieval-Augmented Generation (RAG) application for uploading PDF documents and asking grounded questions with page-level source citations. Built with **plain Python** (no LangChain or LlamaIndex) on the backend and **React + Vite + Tailwind CSS** on the frontend.
 
-> **Live Demo:** `[Add live Vercel URL here]`
->
-> **Screenshots:** `[Add application screenshots or GIF here]`
+### [Live Demo](https://chat-with-your-pdfs.vercel.app/)
 
 ---
 
