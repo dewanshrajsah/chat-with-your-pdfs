@@ -25,13 +25,26 @@ app = FastAPI(
 )
 
 # Configure CORS so a React frontend (e.g., Vite on :5173 or CRA on :3000) can call this API
-cors_origins = os.getenv(
-    "CORS_ORIGINS", "http://localhost:5173,http://localhost:3000,http://127.0.0.1:5173"
-).split(",")
+_DEFAULT_ALLOWED_ORIGINS = ["http://localhost:5173", "http://localhost:3000"]
+
+
+def _parse_allowed_origins(raw_origins: str | None) -> list[str]:
+    """Parse comma-separated CORS origins, stripping whitespace and trailing slashes."""
+    if not raw_origins:
+        return list(_DEFAULT_ALLOWED_ORIGINS)
+    origins = [
+        origin.strip().rstrip("/")
+        for origin in raw_origins.split(",")
+        if origin.strip().rstrip("/")
+    ]
+    return origins or list(_DEFAULT_ALLOWED_ORIGINS)
+
+
+allowed_origins = _parse_allowed_origins(os.getenv("ALLOWED_ORIGINS"))
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[origin.strip() for origin in cors_origins if origin.strip()],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -59,6 +72,7 @@ class RenameSessionRequest(BaseModel):
 def on_startup() -> None:
     """Initialize SQLite tables and verify vector store readiness on server startup."""
     init_db()
+    print(f"CORS allowed origins: {allowed_origins}")
 
 
 # WHY: A lightweight health endpoint lets the React frontend or deployment

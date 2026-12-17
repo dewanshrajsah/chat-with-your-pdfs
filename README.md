@@ -126,10 +126,19 @@ Open `http://localhost:5173` in your browser.
 
 ---
 
+## Deployment
+
+When deploying the backend to a hosting platform (with a separate frontend URL such as a Vercel domain), set the `ALLOWED_ORIGINS` environment variable to the exact frontend URL (including `https://`, with no trailing slash), for example:
+
+```bash
+ALLOWED_ORIGINS=https://chat-with-pdfs.vercel.app
+```
+
+---
+
 ## Future Improvements
 
 - **Re-ranking**: Add a cross-encoder or LLM-based re-ranker after initial vector retrieval to improve top-k precision on dense documents.
 - **Hybrid Search**: Combine semantic vector similarity with BM25/keyword search to better handle exact product codes, names, and acronyms.
 - **RAG Evaluation**: Integrate automated evaluation metrics (faithfulness, answer relevance, context recall) with a benchmark Q&A dataset.
 - **Authentication & Multi-tenancy**: Add user authentication (JWT/OAuth) and per-user document/session isolation.
-
