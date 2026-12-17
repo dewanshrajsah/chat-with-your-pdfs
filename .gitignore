@@ -1,0 +1,7 @@
+.env
+backend/.env
+data/pdfs/
+backend/data/pdfs/
+backend/data/chroma/
+backend/data/chat_history.db
+node_modules/
