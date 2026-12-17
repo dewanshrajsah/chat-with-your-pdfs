@@ -1,6 +1,4 @@
-<<<<<<< HEAD
 
-=======
 # Chat with your PDFs — RAG Chatbot
 
 A full-stack Retrieval-Augmented Generation (RAG) application for uploading PDF documents and asking grounded questions with page-level source citations. Built with **plain Python** (no LangChain or LlamaIndex) on the backend and **React + Vite + Tailwind CSS** on the frontend.
@@ -134,4 +132,4 @@ Open `http://localhost:5173` in your browser.
 - **Hybrid Search**: Combine semantic vector similarity with BM25/keyword search to better handle exact product codes, names, and acronyms.
 - **RAG Evaluation**: Integrate automated evaluation metrics (faithfulness, answer relevance, context recall) with a benchmark Q&A dataset.
 - **Authentication & Multi-tenancy**: Add user authentication (JWT/OAuth) and per-user document/session isolation.
->>>>>>> 3347e52 (Initial commit)
+
